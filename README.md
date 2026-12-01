@@ -15,7 +15,7 @@ The platform is intended to facilitate research on environmental light, circadia
 
 The SolarU web application is publicly accessible at:
 
-**[Launch SolarU](https://www.solaru-okovtun86.pythonanywhere.com/)**
+**[Launch SolarU](https://solaru-okovtun86.pythonanywhere.com/)**
 
 The application is hosted on PythonAnywhere.
 
