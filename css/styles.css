@@ -1,0 +1,148 @@
+*
+{
+    margin: 0;
+    padding: 0;
+}
+.wrapper
+{
+    margin: 10px auto;
+    border-radius: 10px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    padding-left:5px;
+    padding-right:5px;
+    box-shadow:0 0 10px 5px rgba(37,73,214,0.18);
+    background-color: #cfae70;
+}
+.feature-box
+{
+    padding:5px;
+}
+
+.feature-box p
+{
+    margin: 1px auto;
+    padding-left: 10px;
+    padding-right: 10px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 90% !important;
+    font-style:italic;
+    text-align:center;
+}
+.navbar
+{
+    height:40px !important;
+    background-color: #1c1c1c;
+    border-radius: 10px;
+    margin:10px;
+
+}
+.navbar-brand
+{
+    position: absolute;
+    width: 100%;
+    left: 0;
+    text-align: center;
+    margin:5px;
+    color: #cfae70;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 150% !important;
+}
+
+.navbar-brand:hover {
+  color: #F5F3EF;
+}
+
+.container-fluid p
+{
+    font-family: Arial, Helvetica, sans-serif;
+    padding-left:10px;
+    font-size: 95%;
+}
+
+.form-check-label
+{
+    font-family: Arial, Helvetica, sans-serif;
+    padding-left:10px;
+    font-size: 90%;
+    font-style:italic;
+}
+
+.source p
+{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 75% !important;
+    text-align:center;
+}
+
+.source
+{
+    max-width:600px;
+    margin: 0 auto;
+}
+
+.coords-form
+{
+    width:70%;
+    max-width: 420px;
+    padding-left: 10px;
+    margin: 0;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+.form-control
+{
+    font-family:Arial, Helvetica, sans-serif;
+    font-size: 90% !important;
+}
+
+.main-box
+{
+    max-width:600px;
+    margin:0 auto;
+}
+
+.input-group-text
+{
+    font-weight: bold;
+}
+
+.carousel
+{
+    max-width:600px;
+    margin:0 auto;
+}
+
+.carousel-entry
+{
+    text-align:justify;
+    box-shadow:0 0 10px 5px rgba(37,73,214,0.18);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size:smaller;
+    background-color:#cfae70;
+}
+
+.carousel-entry p
+{
+  color: #1C1C1C;
+}
+
+.carousel-entry h6
+{
+    text-align:left;
+    font-weight:bold;
+    color: #1C1C1C;
+}
+
+.carousel-control-prev {
+    margin-left: -0.5rem;
+  }
+
+.carousel-control-next {
+    margin-right: -0.5rem;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  scale: 0.8;
+}

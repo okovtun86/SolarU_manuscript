@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="static/css/styles.css">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content = "width=device-width,initial-scale=1.0">
+    <style>
+        .styled-image {
+
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+        width: 300px;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+    <title>SolarU App</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+
+
+</head>
+<body>
+    <div class="container main-box">
+    <nav class="navbar">
+        <span class="navbar-brand">SolarU Web App</span>
+    </nav>
+    <div class="container-fluid">
+    <div class="wrapper d-flex align-content-center">
+
+    <div class="feature-box">
+    <p><b>Solar insolation data tool developed by <a href="https://my.vanderbilt.edu/rosenthalresearch/">the Rosenthal Lab</a>
+    with support from <a href="https://veluxstiftung.ch/">Velux Stiftung</a> Project #1821</b></p>
+
+
+    </div>
+    </div>
+
+    <p>Enter location information or latitude (-90&deg; at the south pole to 90&deg; at the north pole) and longitude (-180&deg; westward to 180&deg; eastward) coordinates below.</p>
+            <div class="form-check form-switch mb-3">
+                <input class="form-check-input" type="checkbox" id="toggleLocation" onclick="toggleInputFields()">
+                <label class="form-check-label" for="toggleLocation">Use City, State, Country instead of Coordinates</label>
+            </div>
+
+    </div>
+
+    <div class="container-fluid">
+    <form method="POST" class="form-group coords-form">
+        <div id="coordFields">
+                    <div class="input-group input-group-sm mb-3">
+                    <span class="input-group-text">Latitude</span>
+                    <input type="number" step="any" name="latitude" value="{{ latitude or '' }}" placeholder="Enter latitude" min="-90" max="90" class="form-control">
+                    </div>
+
+                    <div class="input-group input-group-sm mb-3">
+                    <span class="input-group-text">Longitude</span>
+                    <input type="number" step="any" name="longitude" value="{{ longitude or '' }}" placeholder="Enter longitude" min="-180" max="360" class="form-control">
+                    </div>
+        </div>
+
+        <div id="locationFields" class="hidden">
+                    <div class="input-group input-group-sm mb-3">
+                        <span class="input-group-text">City</span>
+                        <input type="text" name="city" placeholder="Enter city" class="form-control">
+                    </div>
+                    <div class="input-group input-group-sm mb-3">
+                        <span class="input-group-text">State</span>
+                        <input type="text" name="state" placeholder="Enter state" class="form-control">
+                    </div>
+                    <div class="input-group input-group-sm mb-3">
+                        <span class="input-group-text">Country</span>
+                        <input type="text" name="country" placeholder="Enter country" class="form-control">
+                    </div>
+        </div>
+
+            <div class="input-group input-group-sm mb-3">
+            <span class="input-group-text">Year</span>
+            <input type="number" step="any" name="year" value="{{ year or '' }}" placeholder="2010-2025" min="2010" max="2025" class="form-control"><br>
+            </div>
+
+            <div class="row-auto">
+            <button type="submit" class="btn btn-primary btn-sm">
+                Submit
+            </button>
+
+            <button type="submit"
+            name="download"
+            value="csv"
+            class="btn btn-outline-primary btn-sm">
+            Download CSV
+            </button>
+</div>
+
+    </form>
+
+    </div>
+    <br>
+    <div id="chart-container"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var chart_div = document.getElementById("chart-container");
+            chart_div.innerHTML = {{ chart_div|safe }}
+
+    </script>
+    <br>
+
+    <div id="demo" class="carousel slide carousel-dark" data-bs-ride="false">
+
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#demo" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#demo" data-bs-slide-to="1"></button>
+      <button type="button" data-bs-target="#demo" data-bs-slide-to="2"></button>
+    </div>
+
+    <div class="carousel-inner">
+
+      <div class="carousel-item active">
+        <div class="carousel-entry p-4 m-4 rounded">
+            <h6 class="fst-italic">What is Solar Insolation?</h6>
+            <p class="mb-0"><a href="https://neo.gsfc.nasa.gov/view.php?datasetId=CERES_INSOL_M">Solar insolation</a> is the amount of solar radiation received over a specific area in a given period of time. Solar insolation is influenced by several factors, including <a href="https://pubmed.ncbi.nlm.nih.gov/32485266/">latitude</a>, season, time of day, cloud cover, and atmospheric conditions.</p>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <div class="carousel-entry p-4 m-4 rounded">
+          <h6 class="fst-italic">How is Solar Insolation Measured?</h6>
+          <p class="mb-0">The <a href="https://ceres.larc.nasa.gov/">CERES</a> (Clouds and the Earth's Radiant Energy System) and <a href="https://modis.gsfc.nasa.gov/">MODIS</a> (Moderate Resolution Imaging Spectroradiometer) instruments aboard NASA's Terra and Aqua satellites measure the incoming solar radiation at the top of the atmosphere and determine how much of that energy reaches the Earth's surface by analyzing cloud cover, aerosols, and other atmospheric conditions.</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="carousel-entry p-4 m-4 rounded">
+          <h6 class="fst-italic">Solar Insolation in Mental Health</h6>
+          <p class="mb-0">Multiple independent lines of evidence suggest a connection between solar insolation and mental health, particularly in relation to seasonal changes in sunlight exposure. Sunlight is generally vital for overall health: (a) exposure triggers the production of vitamin D in the skin, (b) it helps regulate the body's natural sleep-wake cycle (<a href="https://pubmed.ncbi.nlm.nih.gov/34226504/">circadian rhythm</a>),
+            and (c) it can increase serotonin levels in the brain. Additionally, geographical regions with higher annual solar insolation are linked to <a href="https://pubmed.ncbi.nlm.nih.gov/30594025/">lower prevalence</a> of SSRI-treated psychiatric disorders. Seasonal changes in solar insolation are also strongly associated with the <a href="https://pubmed.ncbi.nlm.nih.gov/28722128/">age of onset</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/34467430/">history of suicide attempts</a>, and <a href="https://pubmed.ncbi.nlm.nih.gov/35932492/">polarity of the first episode</a> in bipolar disorder I.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#demo" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#demo" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+
+    <br>
+    <div class="container source">
+    <p><i><small>Plot data source: CER_SYN1deg-Month_Terra-Aqua-MODIS_Edition4A available at https://ceres.larc.nasa.gov/data/</small></i></p>
+    </div>
+    <br>
+    <img src="/static/images/JPG_VeluxStiftung_Logo_positive.jpg" alt="Velux Stiftung Logo" class="styled-image"><br>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script>
+            function toggleInputFields() {
+                const useLocation = document.getElementById("toggleLocation").checked;
+                const coordFields = document.getElementById("coordFields");
+                const locationFields = document.getElementById("locationFields");
+
+                if (useLocation) {
+                    coordFields.classList.add("hidden");
+                    locationFields.classList.remove("hidden");
+                    // Clear latitude and longitude values
+                    document.querySelector('input[name="latitude"]').value = '';
+                    document.querySelector('input[name="longitude"]').value = '';
+                } else {
+                    locationFields.classList.add("hidden");
+                    coordFields.classList.remove("hidden");
+                    // Clear city, state, and country values
+                    document.querySelector('input[name="city"]').value = '';
+                    document.querySelector('input[name="state"]').value = '';
+                    document.querySelector('input[name="country"]').value = '';
+                }
+            }
+        </script>
+</div>
+</body>
+</html>
